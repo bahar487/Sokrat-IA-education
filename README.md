@@ -46,7 +46,7 @@ Prototype de démonstration : pas d'authentification, pas de persistance des con
 
 ## Plan du mémoire
 
-Le plan détaillé du mémoire est dans [docs/PLAN_MEMOIRE.md](docs/PLAN_MEMOIRE.md).
+Le plan détaillé du mémoire est dans [docs/PLAN_MEMOIRE.md](docs/PLAN_MEMOIRE.md). Les références de l'état de l'art sont dans [docs/BIBLIOGRAPHIE.md](docs/BIBLIOGRAPHIE.md).
 
 ## Protocole d'évaluation (en construction)
 
