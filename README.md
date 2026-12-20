@@ -8,7 +8,7 @@ Un assistant IA éducatif peut-il être à la fois souverain, efficace sur le pl
 
 ## État actuel : prototype
 
-Application web Flask qui appelle l'API Mistral (modèle français, hébergement européen) avec un mode socratique :
+Application web Flask qui appelle l'API Mistral (modèle d'un éditeur français) avec un mode socratique :
 
 - l'élève doit d'abord écrire sa réflexion (15 caractères minimum) ;
 - l'assistant guide par questions, puis indice, puis explication complète ;
