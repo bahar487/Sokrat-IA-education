@@ -43,3 +43,20 @@ La clé API se crée sur console.mistral.ai. Le fichier `.env` n'est jamais vers
 ## Limites
 
 Prototype de démonstration : pas d'authentification, pas de persistance des conversations, pas d'hébergement qualifié. La sincérité d'une réflexion écrite ne peut pas être vérifiée automatiquement, ce qui motive la partie classification du mémoire.
+
+## Plan du mémoire
+
+Le plan détaillé du mémoire est dans [docs/PLAN_MEMOIRE.md](docs/PLAN_MEMOIRE.md).
+
+## Protocole d'évaluation (en construction)
+
+- `data/questions.csv` : corpus de 24 questions de cours (4 thèmes, 3 niveaux de difficulté) avec réponse de référence.
+- `data/grille_annotation.md` : grille d'annotation (exactitude, hallucination, conformité socratique, clarté).
+- `eval/run_eval.py` : interroge les modèles (API Mistral, ou modèle local via Ollama) en tentative 1 et 3, et enregistre réponses, latence et tokens dans `results/raw.jsonl`.
+- `db/` : ArangoDB sous Docker (`docker-compose.yml`), chargement du corpus et des résultats (`load_arango.py`), requêtes AQL.
+
+```
+python eval/run_eval.py --dry-run
+python eval/run_eval.py --models mistral-small-latest --attempts 1 3
+docker compose -f db/docker-compose.yml up -d && python db/load_arango.py
+```

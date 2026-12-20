@@ -1,0 +1,11 @@
+// Latence moyenne par modèle et par tentative
+FOR r IN reponses
+  COLLECT modele = r.model, tentative = r.attempt
+  AGGREGATE latence = AVG(r.latency_s), n = LENGTH(1)
+  RETURN { modele, tentative, latence, n }
+
+// Questions qui partagent une notion avec Q05 (parcours du graphe)
+FOR n IN 1..1 OUTBOUND "questions/Q05" teste
+  FOR q IN 1..1 INBOUND n teste
+    FILTER q._key != "Q05"
+    RETURN DISTINCT { notion: n._key, question: q._key }
