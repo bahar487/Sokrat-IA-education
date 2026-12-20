@@ -1,11 +1,11 @@
 # Références bibliographiques de l'état de l'art
 
-Chaque référence a été vérifiée sur une page éditeur, un dépôt officiel ou un catalogue (Springer, EUR-Lex, ACL Anthology, arXiv, NeurIPS, PNAS, MDPI, bibliothèques). Liste de travail, à compléter au fil de la rédaction.
+Chaque référence a été vérifiée sur une page éditeur, un dépôt officiel ou un catalogue (Springer, EUR-Lex, ACL Anthology, arXiv, NeurIPS, PNAS, MDPI, bibliothèques), y compris le résumé et le résultat principal des articles. Liste de travail, à compléter au fil de la rédaction.
 
 ## IA générative et apprentissage
 
 - Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö. et Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. *Proceedings of the National Academy of Sciences*, 122(26), e2422633122. https://doi.org/10.1073/pnas.2422633122
-- Kasneci, E., Sessler, K., Küchemann, S., Bannert, M., Dementieva, D., Fischer, F., et al. (2023). ChatGPT for good? On opportunities and challenges of large language models for education. *Learning and Individual Differences*, 103, 102274. https://doi.org/10.1016/j.lindif.2023.102274
+- Kasneci, E., Seßler, K., Küchemann, S., Bannert, M., Dementieva, D., Fischer, F., et al. (2023). ChatGPT for good? On opportunities and challenges of large language models for education. *Learning and Individual Differences*, 103, 102274. https://doi.org/10.1016/j.lindif.2023.102274
 - Gerlich, M. (2025). AI tools in society: Impacts on cognitive offloading and the future of critical thinking. *Societies*, 15(1), 6. https://doi.org/10.3390/soc15010006 (article corrigé le 10 septembre 2025, *Societies*, 15(9), 252 : citer la version corrigée.)
 
 ## Pédagogie socratique et tuteurs à base de LLM
@@ -15,7 +15,7 @@ Chaque référence a été vérifiée sur une page éditeur, un dépôt officiel
 ## Évaluation des modèles de langage et RAG
 
 - Zheng, L., Chiang, W.-L., Sheng, Y., Zhuang, S., Wu, Z., Zhuang, Y., et al. (2023). Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. *Advances in Neural Information Processing Systems 36 (NeurIPS 2023), Datasets and Benchmarks Track*. https://arxiv.org/abs/2306.05685
-- Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. *Advances in Neural Information Processing Systems 33 (NeurIPS 2020)*. https://arxiv.org/abs/2005.11401
+- Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., et al. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. *Advances in Neural Information Processing Systems 33 (NeurIPS 2020)*, 9459-9474. https://arxiv.org/abs/2005.11401
 
 ## Modèles open-weight
 
@@ -30,7 +30,7 @@ Chaque référence a été vérifiée sur une page éditeur, un dépôt officiel
 
 ## Méthodes statistiques
 
-- Efron, B. et Tibshirani, R. J. (1993). *An introduction to the bootstrap*. Chapman & Hall (Monographs on Statistics and Applied Probability, 57).
+- Efron, B. et Tibshirani, R. J. (1993). *An introduction to the bootstrap*. Chapman & Hall (Monographs on Statistics and Applied Probability, 57). Réédité par Routledge/CRC.
 - James, G., Witten, D., Hastie, T. et Tibshirani, R. (2021). *An introduction to statistical learning with applications in R* (2e éd.). Springer. https://doi.org/10.1007/978-1-0716-1418-1
 - Hastie, T., Tibshirani, R. et Friedman, J. (2009). *The elements of statistical learning: Data mining, inference, and prediction* (2e éd.). Springer. https://doi.org/10.1007/978-0-387-84858-7
 - McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. *Psychometrika*, 12(2), 153-157. https://doi.org/10.1007/BF02295996
