@@ -60,3 +60,13 @@ python eval/run_eval.py --dry-run
 python eval/run_eval.py --models mistral-small-latest --attempts 1 3
 docker compose -f db/docker-compose.yml up -d && python db/load_arango.py
 ```
+
+## Analyse des résultats
+
+Une fois les réponses collectées (`eval/run_eval.py`), la chaîne est la suivante :
+
+1. `python eval/annotation_sheet.py` : prépare `results/annotations.csv` (réponses mélangées, modèle masqué) et la clé de correspondance.
+2. Annotation à la main selon `data/grille_annotation.md`.
+3. `python eval/analyse.py` : statistiques descriptives avec intervalles bootstrap, test de McNemar, ACP et k-means, classification supervisée avec validation croisée, régression avec diagnostics. Les dépendances sont dans `requirements-analyse.txt`.
+
+`eval/simulate_demo.py` génère des données fictives (dossier `results_demo/`, non versionné) pour vérifier que la chaîne tourne. Ces données ne sont pas des résultats et n'apparaîtront pas dans le mémoire.
