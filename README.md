@@ -70,3 +70,7 @@ Une fois les réponses collectées (`eval/run_eval.py`), la chaîne est la suiva
 3. `python eval/analyse.py` : statistiques descriptives avec intervalles bootstrap, test de McNemar, ACP et k-means, classification supervisée avec validation croisée, régression avec diagnostics. Les dépendances sont dans `requirements-analyse.txt`.
 
 `eval/simulate_demo.py` génère des données fictives (dossier `results_demo/`, non versionné) pour vérifier que la chaîne tourne. Ces données ne sont pas des résultats et n'apparaîtront pas dans le mémoire.
+
+## Corpus de réflexions
+
+`data/reflexions_a_ecrire.csv` (96 lignes à écrire) et `data/guide_reflexions.md` (consignes) servent à entraîner la détection des fausses réflexions. `python eval/check_reflexions.py` contrôle la longueur minimale, les doublons et l'équilibre des classes.
