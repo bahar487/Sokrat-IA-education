@@ -3,3 +3,10 @@ __pycache__/
 *.pyc
 .env
 results_demo/
+
+# Fichiers privés d'évaluation
+*.log
+results/cle_annotation.csv
+results/annotations_vide.csv
+eval/results/cle_annotation.csv
+eval/results/annotations_vide.csv
