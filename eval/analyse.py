@@ -135,7 +135,10 @@ def etape3(df, out):
 
 
 def etape4(df, out):
-    cols = ["n_mots", "n_questions", "n_lignes", "n_puces", "a_defi", "attempt"]
+    tous = ["n_mots", "n_questions", "n_lignes", "n_puces", "a_defi", "attempt"]
+    # a_defi et attempt quasi-définissent le label socratique : on rapporte aussi un jeu sans eux (circularité)
+    jeux = {"avec_defi_et_tentative": tous,
+            "sans_defi_ni_tentative": [c for c in tous if c not in ("a_defi", "attempt")]}
     d = df.dropna(subset=["socratique"])
     y = d["socratique"].astype(int).values
     if min(np.bincount(y, minlength=2)) < 5:
@@ -145,9 +148,11 @@ def etape4(df, out):
     modeles = {"regression_logistique": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)),
                "foret_aleatoire": RandomForestClassifier(300, random_state=0)}
     lignes = []
-    for nom, mod in modeles.items():
-        proba = cross_val_predict(mod, d[cols].astype(float), y, cv=cv, method="predict_proba")[:, 1]
-        lignes.append({"modele": nom, "F1": round(f1_score(y, proba > .5), 3), "AUC": round(roc_auc_score(y, proba), 3), "n": len(y)})
+    for jeu, cols in jeux.items():
+        for nom, mod in modeles.items():
+            proba = cross_val_predict(mod, d[cols].astype(float), y, cv=cv, method="predict_proba")[:, 1]
+            lignes.append({"variables": jeu, "modele": nom, "F1": round(f1_score(y, proba > .5), 3),
+                           "AUC": round(roc_auc_score(y, proba), 3), "n": len(y)})
     t = pd.DataFrame(lignes)
     t.to_csv(out / "4_classification.csv", index=False)
     return t
