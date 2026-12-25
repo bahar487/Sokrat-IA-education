@@ -33,6 +33,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from statsmodels.stats.contingency_tables import mcnemar
 from statsmodels.stats.diagnostic import het_breuschpagan
+from statsmodels.miscmodels.ordinal_model import OrderedModel
 
 ROOT = Path(__file__).resolve().parent.parent
 RNG = np.random.default_rng(42)
@@ -182,6 +183,29 @@ def etape5(df, out):
     return tab, diag
 
 
+def etape6(df, out):
+    """Régression logistique ordinale sur l'exactitude (0/1/2), plus adaptée qu'une OLS à une note discrète."""
+    d = df.dropna(subset=["exactitude"]).copy()
+    d["niveau"] = d["niveau"].astype(int)
+    d["tentative"] = d["attempt"].astype(str)
+    X = pd.get_dummies(d[["model", "theme", "tentative"]], drop_first=True).astype(float)
+    X["niveau"] = d["niveau"].astype(float)
+    X = X.loc[:, X.nunique() > 1]
+    y = pd.Categorical(d["exactitude"].astype(int), ordered=True)
+    res = OrderedModel(y, X, distr="logit").fit(method="bfgs", disp=False, maxiter=500)
+    ci = res.conf_int().loc[X.columns]
+    tab = pd.DataFrame({"odds_ratio": np.exp(res.params[X.columns]), "ic_bas": np.exp(ci[0]), "ic_haut": np.exp(ci[1]),
+                        "p": res.pvalues[X.columns]}).round(4)
+    tab.to_csv(out / "6_ordinale.csv")
+    mods = sorted(d["model"].unique())
+    mw = None
+    if len(mods) == 2:
+        u = stats.mannwhitneyu(d.loc[d.model == mods[0], "exactitude"], d.loc[d.model == mods[1], "exactitude"])
+        mw = round(float(u.pvalue), 4)
+        pd.Series({"mannwhitney_p": mw, "n": len(d)}).to_csv(out / "6_mannwhitney.csv", header=["valeur"])
+    return tab, mw
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default="results")
@@ -200,6 +224,11 @@ def main():
     print("\n4. Classification\n", t4.to_string(index=False) if t4 is not None else "ignorée")
     tab, diag = etape5(df, out)
     print("\n5. Régression\n", tab.to_string(), "\n", diag)
+    try:
+        t6, mw = etape6(df, out)
+        print("\n6. Régression ordinale (odds ratios)\n", t6.to_string(), "\n Mann-Whitney exactitude, modèle A contre B : p =", mw)
+    except Exception as e:  # convergence, effectifs trop faibles
+        print("\n6. Régression ordinale ignorée :", e)
     print(f"\nTableaux et figures dans {out}")
 
 
