@@ -56,4 +56,20 @@ if raw.exists():
         repond_a.insert({"_key": key, "_from": f"reponses/{key}", "_to": f"questions/{d['id']}"},
                         overwrite=True)
 
+# Annotations (juge LLM) : jointure annotation_id -> (question, modèle, tentative)
+ann_file, cle_file = ROOT / "results" / "annotations.csv", ROOT / "results" / "cle_annotation.csv"
+if ann_file.exists() and cle_file.exists():
+    cle = {r["annotation_id"]: r for r in csv.DictReader(cle_file.open(encoding="utf-8"))}
+    n_ann = 0
+    for a in csv.DictReader(ann_file.open(encoding="utf-8-sig")):
+        k = cle.get(a["annotation_id"])
+        if not k or a["hallucination"] == "":
+            continue
+        key = f"{k['id']}-{k['model'].replace(':', '_')}-t{k['attempt']}"
+        champs = {c: (int(a[c]) if a[c] != "" else None)
+                  for c in ["exactitude", "hallucination", "socratique", "clarte"]}
+        reponses.update({"_key": key, **champs})
+        n_ann += 1
+    print(f"{n_ann} réponses annotées ajoutées")
+
 print({c: db.collection(c).count() for c in ["questions", "notions", "reponses", "teste", "repond_a"]})

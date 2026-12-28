@@ -9,3 +9,21 @@ FOR n IN 1..1 OUTBOUND "questions/Q05" teste
   FOR q IN 1..1 INBOUND n teste
     FILTER q._key != "Q05"
     RETURN DISTINCT { notion: n._key, question: q._key }
+
+// Taux de respect du mode socratique, hallucinations et exactitude moyenne par modèle et tentative
+FOR r IN reponses
+  FILTER r.hallucination != null
+  COLLECT modele = r.model, tentative = r.attempt
+  AGGREGATE socratique = AVG(r.socratique), hallucination = AVG(r.hallucination),
+            exactitude = AVG(r.exactitude), n = LENGTH(1)
+  RETURN { modele, tentative, socratique, hallucination, exactitude, n }
+
+// Notions où les réponses hallucinent le plus (parcours question -> notion)
+FOR r IN reponses
+  FILTER r.hallucination == 1
+  FOR q IN 1..1 OUTBOUND r repond_a
+    FOR n IN 1..1 OUTBOUND q teste
+      COLLECT notion = n._key WITH COUNT INTO nb
+      SORT nb DESC
+      LIMIT 5
+      RETURN { notion, nb }
