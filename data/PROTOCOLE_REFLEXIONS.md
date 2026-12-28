@@ -33,3 +33,11 @@ d'une réflexion bidon tapée pour débloquer l'assistant (mécanisme anti-dépe
 - Mesures : F1, AUC, matrice de confusion. Comparer à une base naïve (seuil de longueur).
 - Non supervisé : ACP + k-means sur les mêmes variables ; les clusters retrouvent-ils les classes ?
 - Rappel du risque : les 15 caractères du seuil actuel sont la base de comparaison.
+
+## Corpus réellement constitué (déc. 2026)
+
+- `data/reflexions_a_ecrire.csv` (version 1) : 96 réflexions, 48 sincères et 48 fausses, toutes écrites par un assistant d'IA (`auteur = ia_simulee`). Les sincères y sont plus longues que les fausses : un seuil de longueur atteint déjà F1 = 0,957. Cette version sert de contre-exemple.
+- `data/reflexions_v2.csv` (version 2) : mêmes questions, longueurs mélangées dans les deux classes (`auteur = ia_simulee_v2`). La base « longueur » tombe à F1 = 0,742 ; la régression logistique et la forêt aléatoire obtiennent 0,917 et 0,929.
+- Script : `python eval/classif_reflexions.py [--file data/reflexions_v2.csv]` (validation croisée groupée par question).
+
+Limite : toutes les réflexions sont simulées par une seule source. Les modèles ont pu apprendre le style d'écriture (formules de doute, par exemple) et pas de vrais usages d'élèves. Les résultats sont un test de faisabilité. Pour les confirmer, il faudrait des réflexions écrites par des étudiants volontaires, sans mélanger données simulées et réelles dans l'évaluation.

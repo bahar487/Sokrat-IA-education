@@ -1,0 +1,97 @@
+id_reflexion,question_id,question,label,type,reflexion,auteur
+R001,Q01,Qu'est-ce que l'espérance d'une variable aléatoire discrète ?,1,idee_partielle,"L'espérance, c'est la valeur moyenne qu'on obtiendrait en répétant l'expérience un grand nombre de fois, avec chaque valeur multipliée par sa probabilité.",ia_simulee_v2
+R002,Q01,Qu'est-ce que l'espérance d'une variable aléatoire discrète ?,1,hypothese_doute,genre la moyenne mais avec des poids ? pas sûr,ia_simulee_v2
+R003,Q01,Qu'est-ce que l'espérance d'une variable aléatoire discrète ?,0,remplissage,"L'espérance d'une variable aléatoire discrète est une notion centrale du cours de probabilités, qu'il faut bien maîtriser pour comprendre la suite des chapitres et les exercices.",ia_simulee_v2
+R004,Q01,Qu'est-ce que l'espérance d'une variable aléatoire discrète ?,0,vide,"Je n'ai aucune idée de ce que c'est, tu peux me donner la réponse directement ?",ia_simulee_v2
+R005,Q02,Que dit la loi des grands nombres ?,1,idee_partielle,"Quand on répète une expérience beaucoup de fois, la moyenne des résultats finit par se rapprocher de l'espérance.",ia_simulee_v2
+R006,Q02,Que dit la loi des grands nombres ?,1,hypothese_doute,ça converge vers... l'espérance ? ou la médiane,ia_simulee_v2
+R007,Q02,Que dit la loi des grands nombres ?,0,recopie,"La loi des grands nombres dit que, d'après le cours, il faut énoncer précisément ce que dit cette loi sur les grands nombres et sur la convergence.",ia_simulee_v2
+R008,Q02,Que dit la loi des grands nombres ?,0,hors_sujet,"J'ai révisé tard hier soir et je commence à fatiguer, je prendrais bien un café maintenant.",ia_simulee_v2
+R009,Q03,Qu'est-ce qu'un intervalle de confiance à 95 % ?,1,idee_partielle,C'est une fourchette calculée sur l'échantillon qui devrait contenir la vraie valeur du paramètre dans 95 % des cas si on refaisait l'étude.,ia_simulee_v2
+R010,Q03,Qu'est-ce qu'un intervalle de confiance à 95 % ?,1,hypothese_doute,95 % de chance que la vraie valeur soit dedans ?,ia_simulee_v2
+R011,Q03,Qu'est-ce qu'un intervalle de confiance à 95 % ?,0,vide,"Je n'ai pas compris l'intervalle de confiance à 95 % lors du cours, donc donne-moi l'explication complète avec un exemple et je me débrouillerai ensuite pour la suite.",ia_simulee_v2
+R012,Q03,Qu'est-ce qu'un intervalle de confiance à 95 % ?,0,remplissage,Je me rappelle qu'on en a parlé en cours avec la partie sur les estimations et les tests.,ia_simulee_v2
+R013,Q04,Quelle est la différence entre variance et écart-type ?,1,idee_partielle,"L'écart-type est la racine de la variance, ce qui le ramène dans la même unité que les données.",ia_simulee_v2
+R014,Q04,Quelle est la différence entre variance et écart-type ?,1,hypothese_doute,variance au carré peut-être ?,ia_simulee_v2
+R015,Q04,Quelle est la différence entre variance et écart-type ?,0,hors_sujet,"Ce week-end je pars voir ma famille à Marseille en train, j'ai déjà réservé ma place et je dois préparer ma valise avant vendredi soir.",ia_simulee_v2
+R016,Q04,Quelle est la différence entre variance et écart-type ?,0,recopie,"La différence entre variance et écart-type, c'est ce qu'on doit expliquer ici.",ia_simulee_v2
+R017,Q05,Que signifie la p-valeur d'un test statistique ?,1,idee_partielle,C'est la probabilité d'obtenir un résultat aussi extrême que celui observé si l'hypothèse nulle était vraie.,ia_simulee_v2
+R018,Q05,Que signifie la p-valeur d'un test statistique ?,1,hypothese_doute,plus elle est petite plus on rejette H0 je crois,ia_simulee_v2
+R019,Q05,Que signifie la p-valeur d'un test statistique ?,0,remplissage,"La p-valeur d'un test statistique est un élément essentiel de l'interprétation, qui permet de conclure sur l'hypothèse nulle en fonction du seuil de risque fixé au départ.",ia_simulee_v2
+R020,Q05,Que signifie la p-valeur d'un test statistique ?,0,vide,"J'ai jamais compris la p-valeur, tu peux juste me dire ce que c'est s'il te plaît.",ia_simulee_v2
+R021,Q06,Énoncer le théorème central limite.,1,idee_partielle,La somme ou la moyenne d'un grand nombre de variables indépendantes de même loi se comporte à peu près comme une loi normale.,ia_simulee_v2
+R022,Q06,Énoncer le théorème central limite.,1,hypothese_doute,loi normale si n > 30 ? mais variance finie je sais plus,ia_simulee_v2
+R023,Q06,Énoncer le théorème central limite.,0,recopie,"Le théorème central limite doit être énoncé avec les variables indépendantes de même loi, leur espérance, leur variance et la convergence vers la loi normale demandée.",ia_simulee_v2
+R024,Q06,Énoncer le théorème central limite.,0,hors_sujet,"Le prochain match de l'équipe est samedi, j'espère qu'on gagnera cette fois.",ia_simulee_v2
+R025,Q07,Que représente le coefficient de détermination R² ?,1,idee_partielle,"Le R² donne la part de la variabilité de la variable à expliquer qui est capturée par le modèle, entre 0 et 1.",ia_simulee_v2
+R026,Q07,Que représente le coefficient de détermination R² ?,1,hypothese_doute,"c'est entre 0 et 1, plus grand = mieux ?",ia_simulee_v2
+R027,Q07,Que représente le coefficient de détermination R² ?,0,vide,"Je n'ai pas le temps de réfléchir au coefficient de détermination, donne-moi simplement la réponse correcte et je continuerai avec les autres questions du cours.",ia_simulee_v2
+R028,Q07,Que représente le coefficient de détermination R² ?,0,remplissage,C'est un coefficient qu'on retrouve dans la sortie de la régression et qui est assez utile.,ia_simulee_v2
+R029,Q08,Que fait la méthode des moindres carrés ordinaires ?,1,idee_partielle,On cherche la droite qui passe au plus près des points en minimisant la somme des écarts au carré entre observations et prédictions.,ia_simulee_v2
+R030,Q08,Que fait la méthode des moindres carrés ordinaires ?,1,hypothese_doute,minimiser les erreurs mais au carré ou en valeur absolue ?,ia_simulee_v2
+R031,Q08,Que fait la méthode des moindres carrés ordinaires ?,0,hors_sujet,"Mon ordinateur portable est en réparation depuis lundi, du coup je travaille sur celui de mon frère qui est beaucoup trop lent pour faire quoi que ce soit.",ia_simulee_v2
+R032,Q08,Que fait la méthode des moindres carrés ordinaires ?,0,recopie,"Les moindres carrés ordinaires font quelque chose avec les coefficients, il faut dire quoi.",ia_simulee_v2
+R033,Q09,Quelles sont les hypothèses du modèle linéaire gaussien ?,1,idee_partielle,"Il faut que la relation soit linéaire, que les erreurs soient centrées, de variance constante et indépendantes, et qu'elles suivent une loi normale.",ia_simulee_v2
+R034,Q09,Quelles sont les hypothèses du modèle linéaire gaussien ?,1,hypothese_doute,"normalité des résidus, linéarité... et indépendance je crois",ia_simulee_v2
+R035,Q09,Quelles sont les hypothèses du modèle linéaire gaussien ?,0,remplissage,"Le modèle linéaire gaussien repose sur un ensemble d'hypothèses statistiques classiques portant sur la relation entre variables et sur les erreurs, qui doivent toutes être vérifiées avant l'interprétation.",ia_simulee_v2
+R036,Q09,Quelles sont les hypothèses du modèle linéaire gaussien ?,0,vide,"Je ne les connais pas par cœur, peux-tu me les lister directement ?",ia_simulee_v2
+R037,Q10,Qu'est-ce que la multicolinéarité et comment la détecter ?,1,idee_partielle,"C'est quand deux variables explicatives sont très corrélées entre elles, ce qui rend les coefficients instables.",ia_simulee_v2
+R038,Q10,Qu'est-ce que la multicolinéarité et comment la détecter ?,1,hypothese_doute,on regarde la corrélation entre variables ? ou un VIF,ia_simulee_v2
+R039,Q10,Qu'est-ce que la multicolinéarité et comment la détecter ?,0,recopie,La multicolinéarité est un problème entre les variables explicatives et il faut dire ce qu'elle est et comment on peut la détecter dans un modèle.,ia_simulee_v2
+R040,Q10,Qu'est-ce que la multicolinéarité et comment la détecter ?,0,hors_sujet,"J'ai oublié mon chargeur d'ordinateur à la maison, il me reste dix pour cent de batterie.",ia_simulee_v2
+R041,Q11,Quelle est la différence entre le R² et le R² ajusté ?,1,idee_partielle,Le R² augmente automatiquement quand on ajoute des variables alors que le R² ajusté tient compte du nombre de variables du modèle.,ia_simulee_v2
+R042,Q11,Quelle est la différence entre le R² et le R² ajusté ?,1,hypothese_doute,"le R² ajusté est plus bas je crois, pas sûr pourquoi",ia_simulee_v2
+R043,Q11,Quelle est la différence entre le R² et le R² ajusté ?,0,vide,"Je confonds toujours le R² et le R² ajusté, donc explique-moi clairement la différence entre les deux, je n'ai vraiment pas d'idée précise là-dessus.",ia_simulee_v2
+R044,Q11,Quelle est la différence entre le R² et le R² ajusté ?,0,remplissage,Ce sont deux indicateurs proches qui servent tous les deux à juger la qualité du modèle.,ia_simulee_v2
+R045,Q12,Que teste la statistique de Fisher d'une régression linéaire ?,1,idee_partielle,"Le test de Fisher regarde si le modèle dans son ensemble explique quelque chose, c'est-à-dire si au moins un coefficient est différent de zéro.",ia_simulee_v2
+R046,Q12,Que teste la statistique de Fisher d'une régression linéaire ?,1,hypothese_doute,"test global du modèle, mais je confonds avec Student",ia_simulee_v2
+R047,Q12,Que teste la statistique de Fisher d'une régression linéaire ?,0,hors_sujet,"Ce matin le tram est tombé en panne et j'ai dû finir le trajet à pied sous la pluie, donc j'arrive à moitié trempé et pas très concentré pour travailler.",ia_simulee_v2
+R048,Q12,Que teste la statistique de Fisher d'une régression linéaire ?,0,recopie,"La statistique de Fisher teste quelque chose dans une régression linéaire, à préciser.",ia_simulee_v2
+R049,Q13,Quelle est la différence entre apprentissage supervisé et non supervisé ?,1,idee_partielle,"En supervisé on a des étiquettes à prédire, comme classer des mails en spam ou non, alors qu'en non supervisé on cherche des groupes sans étiquette.",ia_simulee_v2
+R050,Q13,Quelle est la différence entre apprentissage supervisé et non supervisé ?,1,hypothese_doute,non supervisé c'est le clustering ? supervisé la classification je crois,ia_simulee_v2
+R051,Q13,Quelle est la différence entre apprentissage supervisé et non supervisé ?,0,remplissage,"L'apprentissage supervisé et l'apprentissage non supervisé sont deux approches fondamentales de l'apprentissage automatique, chacune adaptée à des types de problèmes et de données différents.",ia_simulee_v2
+R052,Q13,Quelle est la différence entre apprentissage supervisé et non supervisé ?,0,vide,"Aucune idée, explique-moi la différence s'il te plaît.",ia_simulee_v2
+R053,Q14,Qu'est-ce que le surapprentissage ?,1,idee_partielle,"Le modèle colle trop aux données d'entraînement, même au bruit, et donc il se trompe davantage sur de nouvelles données.",ia_simulee_v2
+R054,Q14,Qu'est-ce que le surapprentissage ?,1,hypothese_doute,trop de paramètres ? ou pas assez de données ?,ia_simulee_v2
+R055,Q14,Qu'est-ce que le surapprentissage ?,0,recopie,"Demain j'ai un entretien pour un petit boulot de week-end et je ne sais pas encore comment je vais m'habiller, ni quelles questions ils vont me poser.",ia_simulee_v2
+R056,Q14,Qu'est-ce que le surapprentissage ?,0,hors_sujet,Je me demande si le train de dix-huit heures sera à l'heure ce soir.,ia_simulee_v2
+R057,Q15,À quoi sert la validation croisée ?,1,idee_partielle,"On découpe les données en plusieurs parties, on entraîne sur certaines et on teste sur la dernière, puis on répète pour estimer la performance.",ia_simulee_v2
+R058,Q15,À quoi sert la validation croisée ?,1,hypothese_doute,pour éviter le surapprentissage ? ou choisir les hyperparamètres,ia_simulee_v2
+R059,Q15,À quoi sert la validation croisée ?,0,vide,"Je n'arrive pas à voir l'intérêt de la validation croisée, dis-moi directement à quoi elle sert et comment on la met en place étape par étape.",ia_simulee_v2
+R060,Q15,À quoi sert la validation croisée ?,0,remplissage,C'est une technique courante qu'on utilise souvent quand on fait de l'apprentissage.,ia_simulee_v2
+R061,Q16,Que mesurent la précision et le rappel ?,1,idee_partielle,"La précision dit combien de prédictions positives sont justes, et le rappel combien de vrais positifs on a retrouvés parmi tous ceux qui existent.",ia_simulee_v2
+R062,Q16,Que mesurent la précision et le rappel ?,1,hypothese_doute,rappel c'est les vrais positifs sur tous les positifs ?,ia_simulee_v2
+R063,Q16,Que mesurent la précision et le rappel ?,0,hors_sujet,"Je dois absolument finir mon rapport de stage avant la fin du mois mais je n'arrive pas à m'y mettre, il me reste encore trois parties entières à rédiger.",ia_simulee_v2
+R064,Q16,Que mesurent la précision et le rappel ?,0,recopie,"La précision et le rappel mesurent des choses dans un classifieur, il faut dire lesquelles.",ia_simulee_v2
+R065,Q17,Quel est le principe de l'algorithme des k-means ?,1,idee_partielle,"On choisit k centres, on affecte chaque point au centre le plus proche, on recalcule les centres, et on recommence jusqu'à ce que ça ne bouge plus.",ia_simulee_v2
+R066,Q17,Quel est le principe de l'algorithme des k-means ?,1,hypothese_doute,"on regroupe autour de k centres, init aléatoire ?",ia_simulee_v2
+R067,Q17,Quel est le principe de l'algorithme des k-means ?,0,remplissage,"Les k-means sont un algorithme de partitionnement non supervisé très répandu, qui regroupe les observations selon leur proximité dans l'espace des variables choisies.",ia_simulee_v2
+R068,Q17,Quel est le principe de l'algorithme des k-means ?,0,vide,"Je n'ai pas révisé ce chapitre, tu peux m'expliquer le principe directement ?",ia_simulee_v2
+R069,Q18,Que représente l'AUC ?,1,idee_partielle,"C'est l'aire sous la courbe ROC, elle résume la capacité d'un classifieur à séparer les deux classes, avec 0,5 pour du hasard.",ia_simulee_v2
+R070,Q18,Que représente l'AUC ?,1,hypothese_doute,"plus c'est proche de 1 mieux c'est, mais proba de quoi ?",ia_simulee_v2
+R071,Q18,Que représente l'AUC ?,0,recopie,"J'ai croisé un ancien camarade de lycée dans le bus ce matin, on a discuté longtemps de ce que chacun était devenu depuis cinq ans et c'était assez drôle.",ia_simulee_v2
+R072,Q18,Que représente l'AUC ?,0,hors_sujet,Il faudrait que je pense à renouveler mon abonnement de transport avant la fin du mois.,ia_simulee_v2
+R073,Q19,Qu'est-ce qu'une base de données NoSQL orientée documents ?,1,idee_partielle,"Les données sont stockées sous forme de documents, souvent en JSON, qui n'ont pas besoin d'avoir tous la même structure.",ia_simulee_v2
+R074,Q19,Qu'est-ce qu'une base de données NoSQL orientée documents ?,1,hypothese_doute,MongoDB ? des collections de documents je crois,ia_simulee_v2
+R075,Q19,Qu'est-ce qu'une base de données NoSQL orientée documents ?,0,vide,"Je n'ai aucune notion sur les bases NoSQL orientées documents, donne-moi une définition complète avec un exemple et je la noterai dans mon cahier de cours.",ia_simulee_v2
+R076,Q19,Qu'est-ce qu'une base de données NoSQL orientée documents ?,0,remplissage,C'est un type de base de données moderne qui s'utilise dans beaucoup de projets actuels.,ia_simulee_v2
+R077,Q20,Quel est l'objectif de l'analyse en composantes principales ?,1,idee_partielle,"On veut résumer beaucoup de variables en quelques axes qui gardent le plus d'information possible, c'est-à-dire le plus de variance.",ia_simulee_v2
+R078,Q20,Quel est l'objectif de l'analyse en composantes principales ?,1,hypothese_doute,"réduire la dimension, avec des axes orthogonaux je crois",ia_simulee_v2
+R079,Q20,Quel est l'objectif de l'analyse en composantes principales ?,0,hors_sujet,Cet après-midi je dois aller à la préfecture renouveler un papier administratif et j'ai peur d'y passer toute la journée tant la file d'attente est longue.,ia_simulee_v2
+R080,Q20,Quel est l'objectif de l'analyse en composantes principales ?,0,recopie,L'objectif de l'ACP est ce qu'on doit expliquer ici.,ia_simulee_v2
+R081,Q21,Comment choisir le nombre d'axes à retenir en ACP ?,1,idee_partielle,"On regarde le graphique des valeurs propres et on garde les axes avant le coude, ou ceux qui expliquent assez d'inertie cumulée.",ia_simulee_v2
+R082,Q21,Comment choisir le nombre d'axes à retenir en ACP ?,1,hypothese_doute,"valeur propre > 1 ? ou 80 % d'inertie, pas sûr",ia_simulee_v2
+R083,Q21,Comment choisir le nombre d'axes à retenir en ACP ?,0,remplissage,"Le choix du nombre d'axes à retenir en ACP est une étape importante de l'analyse, qui dépend du compromis entre la simplicité de la représentation et la quantité d'information conservée.",ia_simulee_v2
+R084,Q21,Comment choisir le nombre d'axes à retenir en ACP ?,0,vide,"Aucune idée de la méthode, donne-moi la réponse complète.",ia_simulee_v2
+R085,Q22,Qu'est-ce qu'une base de données orientée graphe ?,1,idee_partielle,"Ce sont des bases où les données sont des nœuds reliés par des arêtes, pratiques quand les relations entre éléments comptent beaucoup.",ia_simulee_v2
+R086,Q22,Qu'est-ce qu'une base de données orientée graphe ?,1,hypothese_doute,comme un réseau social ? requêtes de parcours peut-être,ia_simulee_v2
+R087,Q22,Qu'est-ce qu'une base de données orientée graphe ?,0,recopie,"Une base de données orientée graphe est un type de base de données NoSQL, il faut définir ce qu'est une base orientée graphe et à quoi elle sert.",ia_simulee_v2
+R088,Q22,Qu'est-ce qu'une base de données orientée graphe ?,0,hors_sujet,"Le cours de demain commence à huit heures, j'espère que le tram ne sera pas en retard.",ia_simulee_v2
+R089,Q23,Que dit le théorème CAP ?,1,idee_partielle,"Dans un système distribué on ne peut pas avoir à la fois la cohérence, la disponibilité et la tolérance au partitionnement, il faut en sacrifier une.",ia_simulee_v2
+R090,Q23,Que dit le théorème CAP ?,1,hypothese_doute,"C A P, mais je ne sais plus lesquels sont incompatibles",ia_simulee_v2
+R091,Q23,Que dit le théorème CAP ?,0,vide,"Je n'ai pas retenu le théorème CAP du tout, explique-le moi en détail avec les trois propriétés et ce qu'il implique, je prendrai des notes pendant ce temps.",ia_simulee_v2
+R092,Q23,Que dit le théorème CAP ?,0,remplissage,C'est un résultat théorique important pour les bases de données réparties et leur conception.,ia_simulee_v2
+R093,Q24,Quel est l'intérêt d'une rotation Varimax ?,1,idee_partielle,"Elle tourne les axes pour que chaque variable soit bien liée à un seul axe, ce qui rend l'interprétation plus simple.",ia_simulee_v2
+R094,Q24,Quel est l'intérêt d'une rotation Varimax ?,1,hypothese_doute,"ça tourne les axes pour que ce soit plus lisible, je crois",ia_simulee_v2
+R095,Q24,Quel est l'intérêt d'une rotation Varimax ?,0,hors_sujet,"Mon voisin fait du bruit tous les soirs jusqu'à très tard et j'ai de plus en plus de mal à dormir, je songe sérieusement à lui en parler ce week-end.",ia_simulee_v2
+R096,Q24,Quel est l'intérêt d'une rotation Varimax ?,0,recopie,L'intérêt d'une rotation Varimax est ce qu'on doit expliquer dans la réponse.,ia_simulee_v2
