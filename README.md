@@ -75,6 +75,10 @@ Une fois les réponses collectées (`eval/run_eval.py`), la chaîne est la suiva
 
 `data/reflexions_a_ecrire.csv` (96 lignes à écrire) et `data/guide_reflexions.md` (consignes) servent à entraîner la détection des fausses réflexions. `python eval/check_reflexions.py` contrôle la longueur minimale, les doublons et l'équilibre des classes.
 
+## Tableau de bord
+
+`dashboard/index.html` est un tableau de bord D3.js d'un seul fichier (données incluses) : il s'ouvre dans un navigateur, sans serveur. Il compare les deux modèles (mode socratique, hallucination, exactitude, clarté, latence), montre chaque réponse par question, la latence et le classifieur de fausses réflexions. Pour le régénérer après de nouvelles annotations : `python dashboard/build.py` (lit `results/`).
+
 ## Usage d'outils d'IA
 
 Ce travail a été réalisé avec l'aide d'un assistant d'IA (Claude, Anthropic). Il a servi à écrire et à corriger le code du prototype et des scripts d'analyse, à relire et à reformuler certains passages, et à jouer le rôle de juge pour annoter les 96 réponses des modèles évalués. Le sujet, le protocole d'évaluation et le corpus de questions sont définis par l'auteur, qui a vérifié les références bibliographiques et annoté à la main un échantillon de 20 réponses pour contrôler le juge. L'accord obtenu étant faible, les résultats sont présentés comme exploratoires (voir `eval/results/validation_juge_humain.md`).

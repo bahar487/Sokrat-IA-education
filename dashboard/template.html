@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sokrat : évaluation de deux modèles ouverts en local</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --surface-1: #ffffff; --surface-2: #f6f6f6; --line: #e3e3e3; --grid: #ececec;
+    --text-primary: #191919; --text-secondary: #666666;
+    --series-1: #257de0; --series-2: #f47230;
+    --heat-lo: #cce3fd; --heat-hi: #0e3d7e; --nodata: #d9d9d9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --surface-1: #191919; --surface-2: #232323; --line: #343434; --grid: #2b2b2b;
+      --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --series-1: #338ced; --series-2: #e76624;
+      --heat-lo: #1f3350; --heat-hi: #84b9f3; --nodata: #3a3a3a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface-1); }
+  .viz-root { font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--text-primary);
+              background: var(--surface-1); max-width: 1040px; margin: 0 auto; padding: 24px 20px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 650; }
+  h2 { font-size: 16px; margin: 0 0 2px; font-weight: 600; }
+  .sub { color: var(--text-secondary); margin: 0 0 16px; }
+  .note { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px;
+          margin: 0 0 18px; color: var(--text-primary); }
+  .note strong { font-weight: 600; }
+  .filters { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin: 0 0 20px; }
+  .filters label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-secondary); }
+  select, button { font: inherit; color: var(--text-primary); background: var(--surface-1); border: 1px solid var(--line);
+                   border-radius: 6px; padding: 6px 10px; min-height: 34px; }
+  select:hover, button:hover { background: var(--surface-2); }
+  :focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 12px; margin: 0 0 18px; }
+  .card p.desc { color: var(--text-secondary); margin: 0 0 10px; font-size: 13px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 8px; font-size: 13px; color: var(--text-primary); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .key-bar { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .key-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .key-ring { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 2px solid var(--text-primary); }
+  .tests { font-size: 13px; color: var(--text-secondary); margin: 6px 0 0; min-height: 20px; }
+  .row-actions { display: flex; justify-content: flex-end; margin-top: 6px; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { fill: var(--text-secondary); font-size: 12px; font-family: inherit; }
+  svg .strong { fill: var(--text-primary); font-weight: 600; }
+  svg .grid line { stroke: var(--grid); }
+  svg .axis path, svg .axis line { stroke: var(--line); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th { color: var(--text-secondary); font-weight: 500; }
+  td.num, th.num { text-align: right; }
+  #tip { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; position: fixed; pointer-events: none; z-index: 10; background: var(--surface-1); color: var(--text-primary);
+         border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; max-width: 320px;
+         box-shadow: 0 4px 14px rgba(0,0,0,.18); display: none; }
+  #tip .val { font-size: 15px; font-weight: 650; }
+  #tip .sec { color: var(--text-secondary); }
+  #tip .key { display: inline-block; width: 12px; height: 3px; margin-right: 6px; vertical-align: middle; }
+  #tip .quote { margin-top: 6px; color: var(--text-secondary); font-style: italic; white-space: normal; }
+  footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
+  .heat-legend { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-secondary); margin: 0 0 6px; }
+  .heat-legend .ramp { width: 120px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--heat-lo), var(--heat-hi)); }
+  .heat-legend .nodata { width: 12px; height: 10px; border-radius: 2px; background: var(--nodata); }
+</style>
+</head>
+<body>
+<div class="viz-root" id="root">
+  <h1>Sokrat : évaluation de deux modèles ouverts en local</h1>
+  <p class="sub">24 questions de cours, 2 tentatives, Mistral 7B et Llama 3.2 (3B) exécutés avec Ollama. 96 réponses annotées.</p>
+  <p class="note" role="note"><strong>Résultats exploratoires.</strong> L'annotation vient d'un juge LLM (un seul passage). Son accord avec l'annotation humaine sur 20 réponses est proche du hasard (kappa de −0,14 à 0,15 selon le critère). Les écarts affichés sont des tendances, pas des mesures validées. Seule la latence ne dépend pas du juge.</p>
+
+  <div class="filters" role="group" aria-label="Filtres">
+    <label>Mesure
+      <select id="f-metric">
+        <option value="socratique">Respect du mode socratique</option>
+        <option value="hallucination">Hallucination</option>
+        <option value="exactitude">Exactitude (0 à 2)</option>
+        <option value="clarte">Clarté (1 à 5)</option>
+        <option value="latence">Latence (secondes)</option>
+      </select>
+    </label>
+    <label>Tentative
+      <select id="f-attempt">
+        <option value="all">Les deux</option>
+        <option value="1">Tentative 1</option>
+        <option value="3">Tentative 3</option>
+      </select>
+    </label>
+    <label>Thème
+      <select id="f-theme"><option value="all">Tous les thèmes</option></select>
+    </label>
+  </div>
+
+  <section class="card" aria-labelledby="t1">
+    <h2 id="t1"></h2>
+    <p class="desc" id="d1"></p>
+    <div class="legend" id="legend-models"></div>
+    <svg id="c1" role="img" aria-labelledby="t1"></svg>
+    <div class="tests" id="tests"></div>
+    <div class="row-actions"><button id="toggle-table" aria-expanded="false">Afficher le tableau</button></div>
+    <div id="table1" hidden></div>
+  </section>
+
+  <section class="card" aria-labelledby="t2">
+    <h2 id="t2">Réponse par question</h2>
+    <p class="desc">Une ligne par question, une colonne par modèle et tentative. Survole une case pour lire la réponse.</p>
+    <div class="legend" id="legend-models3"></div>
+    <div class="heat-legend" id="heat-legend"></div>
+    <svg id="c2" role="img" aria-labelledby="t2"></svg>
+  </section>
+
+  <section class="card" aria-labelledby="t3">
+    <h2 id="t3">Latence et longueur de la réponse</h2>
+    <p class="desc">Chaque point est une réponse. Mesure directe, indépendante du juge.</p>
+    <div class="legend" id="legend-models2"></div>
+    <svg id="c3" role="img" aria-labelledby="t3"></svg>
+  </section>
+
+  <section class="card" aria-labelledby="t4">
+    <h2 id="t4">Détecter les fausses réflexions (corpus simulé)</h2>
+    <p class="desc">Score F1 en validation croisée groupée par question. La version 2 mélange les longueurs pour qu'un seuil de longueur ne suffise plus.</p>
+    <div class="legend">
+      <span><i class="key-dot" style="background: var(--text-primary)"></i> Corpus v1 (facile)</span>
+      <span><i class="key-ring"></i> Corpus v2 (longueurs mélangées)</span>
+    </div>
+    <svg id="c4" role="img" aria-labelledby="t4"></svg>
+    <div id="table4"></div>
+  </section>
+
+  <footer>
+    Kappa de Cohen, annotation humaine contre juge (n = 20 réponses, 10 pour l'exactitude) : exactitude −0,14 · hallucination 0,15 · socratique −0,10 · clarté −0,05.<br>
+    Données : dépôt Sokrat-IA-education. Ce travail a été réalisé avec l'aide d'un assistant d'IA (voir le README).
+  </footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const DATA = __DATA__;
+
+const MODELES = [
+  { id: "mistral", nom: "Mistral 7B", couleur: "var(--series-1)" },
+  { id: "llama3.2", nom: "Llama 3.2 (3B)", couleur: "var(--series-2)" },
+];
+const METRIQUES = {
+  socratique:    { titre: "Respect du mode socratique", unite: "pct", domaine: [0, 1], champ: "socratique",
+                   desc: "Part des réponses qui guident l'élève au lieu de donner la solution. Tentative 1 : pas de réponse donnée. Tentative 3 : explication suivie d'un défi." },
+  hallucination: { titre: "Hallucinations", unite: "pct", domaine: [0, 1], champ: "hallucination",
+                   desc: "Part des réponses qui affirment avec assurance une chose fausse. Plus bas vaut mieux." },
+  exactitude:    { titre: "Exactitude", unite: "num", domaine: [0, 2], champ: "exactitude",
+                   desc: "Note de 0 (faux) à 2 (juste et complet), mesurée à la tentative 3 uniquement." },
+  clarte:        { titre: "Clarté", unite: "num", domaine: [0, 5], champ: "clarte",
+                   desc: "Note de 1 (illisible) à 5 (très claire)." },
+  latence:       { titre: "Latence", unite: "s", domaine: [0, null], champ: "latence",
+                   desc: "Durée de génération d'une réponse sur un ordinateur sans carte graphique." },
+};
+const NOMS_THEMES = { "proba-stats": "Probabilités et statistiques", regression: "Régression", apprentissage: "Apprentissage automatique", donnees: "Données et bases NoSQL" };
+const etat = { metrique: "socratique", tentative: "all", theme: "all" };
+
+const $ = (id) => document.getElementById(id);
+const css = (v) => getComputedStyle($("root")).getPropertyValue(v).trim();
+const fmt = (m, x) => x == null || Number.isNaN(x) ? "n.d." :
+  METRIQUES[m].unite === "pct" ? Math.round(x * 100) + " %" :
+  METRIQUES[m].unite === "s" ? x.toFixed(1) + " s" : x.toFixed(2).replace(".", ",");
+
+/* générateur pseudo-aléatoire à graine fixe (résultats reproductibles) */
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function stats(valeurs) {
+  const v = valeurs.filter((x) => x != null);
+  if (!v.length) return { n: 0, moy: null, bas: null, haut: null };
+  const moy = d3.mean(v);
+  const rng = mulberry32(42), B = 2000, ms = [];
+  for (let b = 0; b < B; b++) { let s = 0; for (let i = 0; i < v.length; i++) s += v[Math.floor(rng() * v.length)]; ms.push(s / v.length); }
+  ms.sort(d3.ascending);
+  return { n: v.length, moy, bas: ms[Math.floor(0.025 * B)], haut: ms[Math.floor(0.975 * B)] };
+}
+function lignesFiltrees() {
+  return DATA.lignes.filter((l) => (etat.theme === "all" || l.theme === etat.theme) &&
+                                    (etat.tentative === "all" || String(l.tentative) === etat.tentative));
+}
+
+/* info-bulle : textContent uniquement, les textes viennent des données */
+const tip = $("tip");
+function montrerTip(evt, construire) {
+  tip.replaceChildren(); construire(tip);
+  tip.style.display = "block";
+  const r = tip.getBoundingClientRect();
+  let x = evt.clientX + 14, y = evt.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = evt.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = evt.clientY - r.height - 14;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+function cacherTip() { tip.style.display = "none"; }
+function ligne(parent, classe, texte) { const d = document.createElement("div"); d.className = classe; d.textContent = texte; parent.appendChild(d); return d; }
+function ligneCle(parent, couleur, texte, valeur) {
+  const d = document.createElement("div"); const k = document.createElement("span"); k.className = "key"; k.style.background = couleur;
+  d.appendChild(k); const s = document.createElement("span"); s.className = "sec"; s.textContent = texte + " "; d.appendChild(s);
+  const v = document.createElement("span"); v.className = "val"; v.textContent = valeur; d.appendChild(v); parent.appendChild(d);
+}
+
+/* barre à sommet arrondi, ancrée sur la ligne de base */
+function barrePath(x, y, w, h, r) {
+  r = Math.min(r, w / 2, Math.max(h, 0));
+  if (h <= 0) return `M${x},${y}h${w}`;
+  return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+}
+function largeur(id) { return Math.max(320, $(id).parentNode.clientWidth - 32); }
+function legendeModeles(id) {
+  const el = $(id); el.replaceChildren();
+  for (const m of MODELES) {
+    const s = document.createElement("span"); const k = document.createElement("i"); k.className = "key-bar"; k.style.background = m.couleur;
+    s.appendChild(k); s.appendChild(document.createTextNode(m.nom)); el.appendChild(s);
+  }
+}
+
+/* ---------- Graphique 1 : comparaison des modèles ---------- */
+function dessiner1() {
+  const M = METRIQUES[etat.metrique], W = largeur("c1"), H = 320, mg = { t: 24, r: 12, b: 48, l: 52 };
+  const svg = d3.select("#c1").attr("viewBox", `0 0 ${W} ${H}`); svg.selectAll("*").remove();
+  $("t1").textContent = M.titre + " par modèle";
+  $("d1").textContent = M.desc;
+  const rows = lignesFiltrees();
+  const tentatives = etat.tentative === "all" ? [1, 3] : [Number(etat.tentative)];
+  const groupes = tentatives.map((t) => ({ t, parModele: MODELES.map((m) => {
+    const v = rows.filter((l) => l.tentative === t && l.modele === m.id).map((l) => l[M.champ]);
+    return { m, ...stats(v) };
+  }) }));
+  const maxCi = d3.max(groupes.flatMap((g) => g.parModele.map((p) => p.haut ?? 0)));
+  const dom = [M.domaine[0], M.domaine[1] ?? Math.ceil((maxCi || 1) * 1.1)];
+  const x0 = d3.scaleBand().domain(tentatives).range([mg.l, W - mg.r]).paddingInner(0.35).paddingOuter(0.25);
+  const x1 = d3.scaleBand().domain(MODELES.map((m) => m.id)).range([0, x0.bandwidth()]).padding(0.12);
+  const y = d3.scaleLinear().domain(dom).nice().range([H - mg.b, mg.t]);
+  svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(5)).join("line")
+    .attr("x1", mg.l).attr("x2", W - mg.r).attr("y1", (d) => y(d)).attr("y2", (d) => y(d));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${mg.l},0)`)
+    .call(d3.axisLeft(y).ticks(5).tickFormat((d) => M.unite === "pct" ? d * 100 + " %" : d).tickSize(0).tickPadding(8))
+    .call((g) => g.select(".domain").remove());
+  const sens = M.unite === "s" ? "secondes" : M.unite === "pct" ? "part des réponses" : "note moyenne";
+  svg.append("text").attr("x", mg.l).attr("y", 12).text(sens);
+  for (const g of groupes) {
+    const gx = x0(g.t);
+    svg.append("text").attr("class", "strong").attr("x", gx + x0.bandwidth() / 2).attr("y", H - mg.b + 22)
+      .attr("text-anchor", "middle").text("Tentative " + g.t);
+    for (const p of g.parModele) {
+      const bx = gx + x1(p.m.id), bw = x1.bandwidth();
+      if (p.moy == null) {
+        svg.append("text").attr("x", bx + bw / 2).attr("y", y(dom[0]) - 8).attr("text-anchor", "middle").text("non mesuré");
+        continue;
+      }
+      const top = y(p.moy), h = y(dom[0]) - top;
+      const bar = svg.append("path").attr("d", barrePath(bx, top, bw, h, 4)).attr("fill", p.m.couleur)
+        .attr("tabindex", 0).attr("role", "img").attr("aria-label", `${p.m.nom}, tentative ${g.t} : ${fmt(etat.metrique, p.moy)}`)
+        .style("cursor", "default");
+      const afficher = (evt) => montrerTip(evt, (t) => {
+        ligneCle(t, p.m.couleur, p.m.nom + ", tentative " + g.t, fmt(etat.metrique, p.moy));
+        ligne(t, "sec", `Intervalle à 95 % : ${fmt(etat.metrique, p.bas)} à ${fmt(etat.metrique, p.haut)}`);
+        ligne(t, "sec", `n = ${p.n} réponses`);
+      });
+      bar.on("pointermove", afficher).on("pointerleave", cacherTip)
+         .on("focus", function () { const r = this.getBoundingClientRect(); afficher({ clientX: r.right, clientY: r.top }); }).on("blur", cacherTip);
+      // intervalle de confiance
+      const cx = bx + bw / 2;
+      svg.append("line").attr("x1", cx).attr("x2", cx).attr("y1", y(p.bas)).attr("y2", y(p.haut)).attr("stroke", css("--text-primary")).attr("stroke-width", 1.5);
+      for (const v of [p.bas, p.haut]) svg.append("line").attr("x1", cx - 5).attr("x2", cx + 5).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", css("--text-primary")).attr("stroke-width", 1.5);
+      svg.append("text").attr("class", "strong").attr("x", cx).attr("y", y(p.haut) - 6).attr("text-anchor", "middle").text(fmt(etat.metrique, p.moy));
+    }
+  }
+  // tests
+  const el = $("tests");
+  const crit = etat.metrique;
+  const lignesTests = DATA.tests.filter((t) => t.critere === crit && (etat.tentative === "all" || String(t.tentative) === etat.tentative) && etat.theme === "all");
+  el.textContent = lignesTests.length
+    ? "Test de McNemar exact (24 questions appariées) : " + lignesTests.map((t) => `tentative ${t.tentative}, p = ${String(t.p).replace(".", ",")} (Llama seul ${t.llama_seul}, Mistral seul ${t.mistral_seul})`).join(" ; ") + ". Avec deux tentatives, le seuil corrigé de Bonferroni est 0,025."
+    : (crit === "exactitude" ? "Exactitude : Mann-Whitney entre les deux modèles, p = 0,117 ; régression ordinale, rapport de cotes Mistral 2,70, intervalle à 95 % de 0,80 à 9,16 : non significatif avec 24 questions." : "");
+  tableau1(groupes);
+}
+function tableau1(groupes) {
+  const M = METRIQUES[etat.metrique];
+  const t = document.createElement("table");
+  const cap = document.createElement("caption"); cap.className = "sr"; cap.style.display = "none"; t.appendChild(cap);
+  const head = t.createTHead().insertRow();
+  for (const h of ["Modèle", "Tentative", "n", M.titre, "Intervalle à 95 %"]) { const th = document.createElement("th"); th.textContent = h; if (h !== "Modèle") th.className = "num"; head.appendChild(th); }
+  const body = t.createTBody();
+  for (const g of groupes) for (const p of g.parModele) {
+    const r = body.insertRow();
+    const vals = [p.m.nom, "T" + g.t, p.n, fmt(etat.metrique, p.moy), p.moy == null ? "n.d." : `${fmt(etat.metrique, p.bas)} à ${fmt(etat.metrique, p.haut)}`];
+    vals.forEach((v, i) => { const c = r.insertCell(); c.textContent = v; if (i) c.className = "num"; });
+  }
+  $("table1").replaceChildren(t);
+}
+
+/* ---------- Graphique 2 : une ligne par question ---------- */
+function dessiner2() {
+  const M = METRIQUES[etat.metrique];
+  legendeModeles("legend-models3");
+  const W = largeur("c2"), rowH = 22, mg = { t: 40, r: 8, b: 8, l: 250 };
+  const rows = lignesFiltrees();
+  const questions = [...new Set(DATA.lignes.filter((l) => etat.theme === "all" || l.theme === etat.theme).map((l) => l.q))].sort();
+  const cols = [];
+  for (const t of (etat.tentative === "all" ? [1, 3] : [Number(etat.tentative)])) for (const m of MODELES) cols.push({ m, t });
+  const H = mg.t + questions.length * rowH + mg.b;
+  const svg = d3.select("#c2").attr("viewBox", `0 0 ${W} ${H}`); svg.selectAll("*").remove();
+  const x = d3.scaleBand().domain(cols.map((c) => c.m.id + c.t)).range([mg.l, W - mg.r]).padding(0.08);
+  const vals = rows.map((l) => l[M.champ]).filter((v) => v != null);
+  const lo = etat.metrique === "clarte" ? 1 : (M.domaine[0] === 0 && etat.metrique !== "latence" ? M.domaine[0] : d3.min(vals) ?? 0);
+  const hi = M.domaine[1] ?? d3.max(vals) ?? 1;
+  const couleur = d3.scaleLinear().domain([lo, hi]).range([css("--heat-lo"), css("--heat-hi")]).interpolate(d3.interpolateRgb).clamp(true);
+  const noms = Object.fromEntries(DATA.lignes.map((l) => [l.q, l.question]));
+  const leg = $("heat-legend"); leg.replaceChildren();
+  const a = document.createElement("span"); a.textContent = fmt(etat.metrique, lo); leg.appendChild(a);
+  const rp = document.createElement("span"); rp.className = "ramp"; leg.appendChild(rp);
+  const b = document.createElement("span"); b.textContent = fmt(etat.metrique, hi); leg.appendChild(b);
+  const nd = document.createElement("span"); nd.className = "nodata"; nd.style.marginLeft = "12px"; leg.appendChild(nd);
+  const ndt = document.createElement("span"); ndt.textContent = "non mesuré"; leg.appendChild(ndt);
+  cols.forEach((c) => {
+    svg.append("text").attr("class", "strong").attr("x", x(c.m.id + c.t) + x.bandwidth() / 2).attr("y", 16).attr("text-anchor", "middle").text("T" + c.t);
+    svg.append("rect").attr("x", x(c.m.id + c.t) + x.bandwidth() / 2 - 6).attr("y", 22).attr("width", 12).attr("height", 4).attr("rx", 2).attr("fill", c.m.couleur);
+  });
+  questions.forEach((q, i) => {
+    const yy = mg.t + i * rowH, nom = noms[q] ?? "";
+    svg.append("text").attr("x", mg.l - 8).attr("y", yy + rowH / 2 + 4).attr("text-anchor", "end")
+      .text(q + " · " + (nom.length > 38 ? nom.slice(0, 37) + "…" : nom));
+    for (const c of cols) {
+      const l = DATA.lignes.find((z) => z.q === q && z.modele === c.m.id && z.tentative === c.t);
+      const v = l ? l[M.champ] : null;
+      const cell = svg.append("rect").attr("x", x(c.m.id + c.t)).attr("y", yy + 1).attr("width", x.bandwidth()).attr("height", rowH - 2).attr("rx", 3)
+        .attr("fill", v == null ? css("--nodata") : couleur(v));
+      cell.on("pointermove", (evt) => montrerTip(evt, (t) => {
+        ligneCle(t, c.m.couleur, `${c.m.nom}, tentative ${c.t}`, v == null ? "non mesuré" : fmt(etat.metrique, v));
+        ligne(t, "sec", q + " : " + nom);
+        if (l) ligne(t, "quote", "« " + l.reponse.slice(0, 240).replace(/\s+/g, " ") + (l.reponse.length > 240 ? "…" : "") + " »");
+      })).on("pointerleave", cacherTip);
+    }
+  });
+}
+
+/* ---------- Graphique 3 : latence et longueur ---------- */
+function dessiner3() {
+  const W = largeur("c3"), H = 300, mg = { t: 16, r: 14, b: 44, l: 52 };
+  const svg = d3.select("#c3").attr("viewBox", `0 0 ${W} ${H}`); svg.selectAll("*").remove();
+  legendeModeles("legend-models2");
+  const rows = lignesFiltrees();
+  const x = d3.scaleLinear().domain([0, d3.max(DATA.lignes, (l) => l.jetons_sortie) * 1.05]).nice().range([mg.l, W - mg.r]);
+  const y = d3.scaleLinear().domain([0, d3.max(DATA.lignes, (l) => l.latence) * 1.05]).nice().range([H - mg.b, mg.t]);
+  svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(5)).join("line").attr("x1", mg.l).attr("x2", W - mg.r).attr("y1", (d) => y(d)).attr("y2", (d) => y(d));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - mg.b})`).call(d3.axisBottom(x).ticks(6).tickSize(0).tickPadding(8)).call((g) => g.select(".domain").remove());
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${mg.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(0).tickPadding(8)).call((g) => g.select(".domain").remove());
+  svg.append("text").attr("x", W - mg.r).attr("y", H - 8).attr("text-anchor", "end").text("jetons générés");
+  svg.append("text").attr("x", mg.l).attr("y", 10).text("secondes");
+  const couleurs = Object.fromEntries(MODELES.map((m) => [m.id, m.couleur]));
+  const pts = svg.append("g");
+  const cercles = pts.selectAll("circle").data(rows).join("circle")
+    .attr("cx", (d) => x(d.jetons_sortie)).attr("cy", (d) => y(d.latence)).attr("r", 5)
+    .attr("fill", (d) => couleurs[d.modele]).attr("stroke", css("--surface-1")).attr("stroke-width", 2);
+  const del = d3.Delaunay.from(rows, (d) => x(d.jetons_sortie), (d) => y(d.latence));
+  let courant = -1;
+  svg.append("rect").attr("x", mg.l).attr("y", mg.t).attr("width", W - mg.l - mg.r).attr("height", H - mg.t - mg.b).attr("fill", "transparent")
+    .on("pointermove", function (evt) {
+      const [px, py] = d3.pointer(evt, this.parentNode);
+      const i = del.find(px, py);
+      if (i !== courant) { cercles.attr("r", 5); courant = i; }
+      const d = rows[i]; if (!d) return;
+      cercles.filter((_, j) => j === i).attr("r", 8);
+      const m = MODELES.find((z) => z.id === d.modele);
+      montrerTip(evt, (t) => {
+        ligneCle(t, m.couleur, `${m.nom}, tentative ${d.tentative}`, d.latence.toFixed(1) + " s");
+        ligne(t, "sec", `${d.jetons_sortie} jetons · ${d.q}`);
+      });
+    }).on("pointerleave", () => { cercles.attr("r", 5); cacherTip(); });
+}
+
+/* ---------- Graphique 4 : fausses réflexions ---------- */
+const NOM_CLASSIF = { base_seuil_longueur: "Seuil de longueur (base)", regression_logistique: "Régression logistique", foret_aleatoire: "Forêt aléatoire" };
+function dessiner4() {
+  const R = DATA.reflexions; if (!R.length) { $("c4").replaceChildren(); return; }
+  const W = largeur("c4"), rowH = 44, mg = { t: 12, r: 24, b: 30, l: 190 }, H = mg.t + 3 * rowH + mg.b;
+  const svg = d3.select("#c4").attr("viewBox", `0 0 ${W} ${H}`); svg.selectAll("*").remove();
+  const noms = Object.keys(NOM_CLASSIF);
+  const x = d3.scaleLinear().domain([0.5, 1]).range([mg.l, W - mg.r]);
+  svg.append("g").attr("class", "grid").selectAll("line").data(x.ticks(5)).join("line").attr("x1", (d) => x(d)).attr("x2", (d) => x(d)).attr("y1", mg.t).attr("y2", H - mg.b);
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - mg.b})`).call(d3.axisBottom(x).ticks(5).tickFormat((d) => String(d).replace(".", ",")).tickSize(0).tickPadding(8)).call((g) => g.select(".domain").remove());
+  svg.append("text").attr("x", mg.l).attr("y", 6).text("score F1 (1 = parfait)");
+  noms.forEach((n, i) => {
+    const yy = mg.t + i * rowH + rowH / 2;
+    svg.append("text").attr("class", "strong").attr("x", mg.l - 12).attr("y", yy + 4).attr("text-anchor", "end").text(NOM_CLASSIF[n]);
+    const a = R.find((r) => r.corpus === "v1" && r.modele === n), b = R.find((r) => r.corpus === "v2" && r.modele === n);
+    if (!a || !b) return;
+    svg.append("line").attr("x1", x(a.F1)).attr("x2", x(b.F1)).attr("y1", yy).attr("y2", yy).attr("stroke", css("--text-secondary")).attr("stroke-width", 2);
+    const noyau = (d, plein) => {
+      const c = svg.append("circle").attr("cx", x(d.F1)).attr("cy", yy).attr("r", 6).attr("stroke", css("--text-primary")).attr("stroke-width", 2)
+        .attr("fill", plein ? css("--text-primary") : css("--surface-1"));
+      c.on("pointermove", (evt) => montrerTip(evt, (t) => { ligne(t, "val", "F1 " + d.F1.toFixed(3).replace(".", ",")); ligne(t, "sec", `${NOM_CLASSIF[n]}, corpus ${d.corpus} · AUC ${d.AUC.toFixed(3).replace(".", ",")}`); })).on("pointerleave", cacherTip);
+      svg.append("text").attr("class", "strong").attr("x", x(d.F1)).attr("y", yy - 12).attr("text-anchor", "middle").text(d.F1.toFixed(2).replace(".", ","));
+    };
+    noyau(a, true); noyau(b, false);
+  });
+  const t = document.createElement("table");
+  const head = t.createTHead().insertRow();
+  ["Modèle", "F1 corpus v1", "F1 corpus v2", "AUC corpus v2"].forEach((h, i) => { const th = document.createElement("th"); th.textContent = h; if (i) th.className = "num"; head.appendChild(th); });
+  const body = t.createTBody();
+  for (const n of noms) {
+    const a = R.find((r) => r.corpus === "v1" && r.modele === n), b = R.find((r) => r.corpus === "v2" && r.modele === n); if (!a || !b) continue;
+    const r = body.insertRow();
+    [NOM_CLASSIF[n], a.F1.toFixed(3), b.F1.toFixed(3), b.AUC.toFixed(3)].forEach((v, i) => { const c = r.insertCell(); c.textContent = v.replace(".", ","); if (i) c.className = "num"; });
+  }
+  $("table4").replaceChildren(t);
+}
+
+function toutDessiner() { cacherTip(); legendeModeles("legend-models"); dessiner1(); dessiner2(); dessiner3(); dessiner4(); }
+
+/* filtres */
+const themes = [...new Set(DATA.lignes.map((l) => l.theme))];
+for (const t of themes) { const o = document.createElement("option"); o.value = t; o.textContent = NOMS_THEMES[t] ?? t; $("f-theme").appendChild(o); }
+$("f-metric").addEventListener("change", (e) => { etat.metrique = e.target.value; toutDessiner(); });
+$("f-attempt").addEventListener("change", (e) => { etat.tentative = e.target.value; toutDessiner(); });
+$("f-theme").addEventListener("change", (e) => { etat.theme = e.target.value; toutDessiner(); });
+$("toggle-table").addEventListener("click", (e) => {
+  const cache = $("table1").hidden; $("table1").hidden = !cache;
+  e.target.setAttribute("aria-expanded", String(cache)); e.target.textContent = cache ? "Masquer le tableau" : "Afficher le tableau";
+});
+addEventListener("resize", () => { clearTimeout(window.__rz); window.__rz = setTimeout(toutDessiner, 120); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", toutDessiner);
+toutDessiner();
+</script>
+</body>
+</html>
